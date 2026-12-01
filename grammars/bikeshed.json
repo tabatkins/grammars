@@ -1,0 +1,1569 @@
+{
+  "fileTypes": ["bs"],
+  "name": "Bikeshed",
+  "patterns": [
+    { "include": "#html-comment" },
+    { "include": "#fenced-code-blocks" },
+    { "include": "#datablocks" },
+    { "include": "#embedded-html-blocks" },
+    { "include": "#markdown-blocks" },
+    { "include": "#inline-content" }
+  ],
+  "repository": {
+    "html-comment": {
+      "begin": "<!--",
+      "beginCaptures": { "0": { "name": "punctuation.definition.comment.begin.bikeshed" } },
+      "comment": "HTML comment (including Big Text banners).",
+      "end": "-->",
+      "endCaptures": { "0": { "name": "punctuation.definition.comment.end.bikeshed" } },
+      "name": "comment.block.html.bikeshed"
+    },
+    "escape": {
+      "comment": "Bikeshed and Markdown backslash escapes.",
+      "match": "\\\\(?:<<|\\[=|\\[[$:]|\\{\\{|\\{\\^|<\\{|\\[\\[|'+|[!\"#$%&()*+,\\-./:;<=>?@\\[\\]^_`{|}~\\\\])",
+      "name": "constant.character.escape.bikeshed"
+    },
+    "character-reference": {
+      "patterns": [
+        {
+          "comment": "Bikeshed custom character references (&bs...;).",
+          "match": "&bs(?:<<|>>|->|[`~!@#$%^&*()\\-_=+\\[\\]{}\\\\|;:'\"<>,./?]);",
+          "name": "constant.character.escape.bikeshed.bikeshed"
+        },
+        {
+          "comment": "Standard HTML named and numeric character references.",
+          "match": "&(?:#[0-9]+|#[xX][0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]+);",
+          "name": "constant.character.entity.html.bikeshed"
+        }
+      ]
+    },
+    "fenced-code-blocks": {
+      "patterns": [
+        {
+          "begin": "^[ \\t]*(`{3,}|~{3,})[ \\t]*(?i:(prod))\\b([^`\\n]*)$",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.markdown.bikeshed" },
+            "2": { "name": "fenced_code.block.language.bikeshed" },
+            "3": { "name": "fenced_code.block.language.attributes.bikeshed" }
+          },
+          "end": "^[ \\t]*(\\1[`~]*)[ \\t]*$",
+          "endCaptures": { "1": { "name": "punctuation.definition.markdown.bikeshed" } },
+          "name": "meta.block.production.bikeshed",
+          "patterns": [{ "include": "#prod-body" }]
+        },
+        {
+          "begin": "^[ \\t]*(`{3,}|~{3,})[ \\t]*(?i:(propdef|descdef))\\b([^`\\n]*)$",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.markdown.bikeshed" },
+            "2": { "name": "fenced_code.block.language.bikeshed" },
+            "3": { "name": "fenced_code.block.language.attributes.bikeshed" }
+          },
+          "end": "^[ \\t]*(\\1[`~]*)[ \\t]*$",
+          "endCaptures": { "1": { "name": "punctuation.definition.markdown.bikeshed" } },
+          "name": "meta.block.propdef.bikeshed",
+          "patterns": [{ "include": "#propdef-body" }]
+        },
+        {
+          "begin": "^[ \\t]*(`{3,}|~{3,})[ \\t]*(?i:(elementdef))\\b([^`\\n]*)$",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.markdown.bikeshed" },
+            "2": { "name": "fenced_code.block.language.bikeshed" },
+            "3": { "name": "fenced_code.block.language.attributes.bikeshed" }
+          },
+          "end": "^[ \\t]*(\\1[`~]*)[ \\t]*$",
+          "endCaptures": { "1": { "name": "punctuation.definition.markdown.bikeshed" } },
+          "name": "meta.block.elementdef.bikeshed",
+          "patterns": [{ "include": "#elementdef-body" }]
+        },
+        {
+          "begin": "^[ \\t]*(`{3,}|~{3,})[ \\t]*(?i:(argumentdef|simpledef))\\b([^`\\n]*)$",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.markdown.bikeshed" },
+            "2": { "name": "fenced_code.block.language.bikeshed" },
+            "3": { "name": "fenced_code.block.language.attributes.bikeshed" }
+          },
+          "end": "^[ \\t]*(\\1[`~]*)[ \\t]*$",
+          "endCaptures": { "1": { "name": "punctuation.definition.markdown.bikeshed" } },
+          "name": "meta.block.simpledef.bikeshed",
+          "patterns": [{ "include": "#simpledef-body" }]
+        },
+        {
+          "begin": "^[ \\t]*(`{3,}|~{3,})[ \\t]*(?i:(anchors|link-defaults|ignored-specs|info|include-code|include-raw|include))\\b([^`\\n]*)$",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.markdown.bikeshed" },
+            "2": { "name": "fenced_code.block.language.bikeshed" },
+            "3": { "name": "fenced_code.block.language.attributes.bikeshed" }
+          },
+          "end": "^[ \\t]*(\\1[`~]*)[ \\t]*$",
+          "endCaptures": { "1": { "name": "punctuation.definition.markdown.bikeshed" } },
+          "name": "meta.block.infotree.bikeshed",
+          "patterns": [{ "include": "#infotree-body" }]
+        },
+        {
+          "begin": "^[ \\t]*(`{3,}|~{3,})[ \\t]*(?i:(railroad))\\b([^`\\n]*)$",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.markdown.bikeshed" },
+            "2": { "name": "fenced_code.block.language.bikeshed" },
+            "3": { "name": "fenced_code.block.language.attributes.bikeshed" }
+          },
+          "end": "^[ \\t]*(\\1[`~]*)[ \\t]*$",
+          "endCaptures": { "1": { "name": "punctuation.definition.markdown.bikeshed" } },
+          "name": "meta.block.railroad.bikeshed",
+          "patterns": [{ "include": "#railroad-body" }]
+        },
+        {
+          "begin": "^[ \\t]*(`{3,})[ \\t]*(?i:(css))\\b([^`\\n]*)$",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.markdown.bikeshed" },
+            "2": { "name": "fenced_code.block.language.bikeshed" },
+            "3": { "name": "fenced_code.block.language.attributes.bikeshed" }
+          },
+          "end": "^[ \\t]*(\\1`*)[ \\t]*$",
+          "endCaptures": { "1": { "name": "punctuation.definition.markdown.bikeshed" } },
+          "contentName": "meta.embedded.block.css",
+          "name": "markup.fenced_code.block.bikeshed",
+          "patterns": [{ "include": "source.css" }]
+        },
+        {
+          "begin": "^[ \\t]*(`{3,})[ \\t]*(?i:(js|javascript))\\b([^`\\n]*)$",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.markdown.bikeshed" },
+            "2": { "name": "fenced_code.block.language.bikeshed" },
+            "3": { "name": "fenced_code.block.language.attributes.bikeshed" }
+          },
+          "end": "^[ \\t]*(\\1`*)[ \\t]*$",
+          "endCaptures": { "1": { "name": "punctuation.definition.markdown.bikeshed" } },
+          "contentName": "meta.embedded.block.javascript",
+          "name": "markup.fenced_code.block.bikeshed",
+          "patterns": [{ "include": "source.js" }]
+        },
+        {
+          "begin": "^[ \\t]*(`{3,})[ \\t]*(?i:(html|markup))\\b([^`\\n]*)$",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.markdown.bikeshed" },
+            "2": { "name": "fenced_code.block.language.bikeshed" },
+            "3": { "name": "fenced_code.block.language.attributes.bikeshed" }
+          },
+          "end": "^[ \\t]*(\\1`*)[ \\t]*$",
+          "endCaptures": { "1": { "name": "punctuation.definition.markdown.bikeshed" } },
+          "contentName": "meta.embedded.block.html",
+          "name": "markup.fenced_code.block.bikeshed",
+          "patterns": [{ "include": "text.html.basic" }]
+        },
+        {
+          "begin": "^[ \\t]*(`{3,})[ \\t]*(?i:(json|biblio|highlight-grammar))\\b([^`\\n]*)$",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.markdown.bikeshed" },
+            "2": { "name": "fenced_code.block.language.bikeshed" },
+            "3": { "name": "fenced_code.block.language.attributes.bikeshed" }
+          },
+          "end": "^[ \\t]*(\\1`*)[ \\t]*$",
+          "endCaptures": { "1": { "name": "punctuation.definition.markdown.bikeshed" } },
+          "contentName": "meta.embedded.block.json",
+          "name": "markup.fenced_code.block.bikeshed",
+          "patterns": [{ "include": "source.json" }]
+        },
+        {
+          "begin": "^[ \\t]*(`{3,})[ \\t]*(?i:(webidl|idl))\\b([^`\\n]*)$",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.markdown.bikeshed" },
+            "2": { "name": "fenced_code.block.language.bikeshed" },
+            "3": { "name": "fenced_code.block.language.attributes.bikeshed" }
+          },
+          "end": "^[ \\t]*(\\1`*)[ \\t]*$",
+          "endCaptures": { "1": { "name": "punctuation.definition.markdown.bikeshed" } },
+          "contentName": "meta.embedded.block.webidl",
+          "name": "markup.fenced_code.block.bikeshed",
+          "patterns": [{ "include": "source.webidl" }]
+        },
+        {
+          "begin": "^[ \\t]*(`{3,})[ \\t]*(?i:(bash|sh|shell))\\b([^`\\n]*)$",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.markdown.bikeshed" },
+            "2": { "name": "fenced_code.block.language.bikeshed" },
+            "3": { "name": "fenced_code.block.language.attributes.bikeshed" }
+          },
+          "end": "^[ \\t]*(\\1`*)[ \\t]*$",
+          "endCaptures": { "1": { "name": "punctuation.definition.markdown.bikeshed" } },
+          "contentName": "meta.embedded.block.shell",
+          "name": "markup.fenced_code.block.bikeshed",
+          "patterns": [{ "include": "source.shell" }]
+        },
+        {
+          "begin": "^[ \\t]*(`{3,})[ \\t]*(?i:(yaml|yml))\\b([^`\\n]*)$",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.markdown.bikeshed" },
+            "2": { "name": "fenced_code.block.language.bikeshed" },
+            "3": { "name": "fenced_code.block.language.attributes.bikeshed" }
+          },
+          "end": "^[ \\t]*(\\1`*)[ \\t]*$",
+          "endCaptures": { "1": { "name": "punctuation.definition.markdown.bikeshed" } },
+          "contentName": "meta.embedded.block.yaml",
+          "name": "markup.fenced_code.block.bikeshed",
+          "patterns": [{ "include": "source.yaml" }]
+        },
+        {
+          "begin": "^[ \\t]*(`{3,})[ \\t]*([^\\s`]*)([^`\\n]*)$",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.markdown.bikeshed" },
+            "2": { "name": "fenced_code.block.language.bikeshed" },
+            "3": { "name": "fenced_code.block.language.attributes.bikeshed" }
+          },
+          "end": "^[ \\t]*(\\1`*)[ \\t]*$",
+          "endCaptures": { "1": { "name": "punctuation.definition.markdown.bikeshed" } },
+          "name": "markup.fenced_code.block.bikeshed"
+        },
+        {
+          "begin": "^[ \\t]*(~{3,})[ \\t]*([^\\s`]*)([^`\\n]*)$",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.markdown.bikeshed" },
+            "2": { "name": "fenced_code.block.language.bikeshed" },
+            "3": { "name": "fenced_code.block.language.attributes.bikeshed" }
+          },
+          "end": "^[ \\t]*(\\1~*)[ \\t]*$",
+          "endCaptures": { "1": { "name": "punctuation.definition.markdown.bikeshed" } },
+          "name": "markup.fenced_code.block.bikeshed"
+        }
+      ]
+    },
+    "datablocks": {
+      "patterns": [
+        {
+          "begin": "(?i)^[ \\t]*(<)(pre|xmp)(?=[ \\t]+(?:[^>\"'\\n]|\"[^\"\\n]*\"|'[^'\\n]*')*\\bclass\\s*=\\s*(?:\"[^\"\\n]*\\bmetadata\\b[^\"\\n]*\"|'[^'\\n]*\\bmetadata\\b[^'\\n]*'|metadata(?=[ \\t/>]|$)))",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" }
+          },
+          "comment": "A Bikeshed metadata block.",
+          "end": "(?i)(</)(\\2)(>)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" },
+            "3": { "name": "punctuation.definition.tag.end.bikeshed" }
+          },
+          "name": "meta.block.metadata.bikeshed",
+          "patterns": [
+            {
+              "begin": "(>)",
+              "beginCaptures": { "1": { "name": "punctuation.definition.tag.end.bikeshed" } },
+              "end": "(?=(?i)</(?:pre|xmp)>)",
+              "patterns": [{ "include": "#metadata-body" }]
+            },
+            { "include": "#html-tag-attributes" }
+          ]
+        },
+        {
+          "begin": "(?i)(<)(pre|xmp)(?=[ \\t]+(?:[^>\"'\\n]|\"[^\"\\n]*\"|'[^'\\n]*')*\\bclass\\s*=\\s*(?:\"[^\"\\n]*\\b(?:propdef|descdef)\\b[^\"\\n]*\"|'[^'\\n]*\\b(?:propdef|descdef)\\b[^'\\n]*'|(?:propdef|descdef)(?=[ \\t/>]|$)))",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" }
+          },
+          "comment": "A CSS property or descriptor definition block.",
+          "end": "(?i)(</)(\\2)(>)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" },
+            "3": { "name": "punctuation.definition.tag.end.bikeshed" }
+          },
+          "name": "meta.block.propdef.bikeshed",
+          "patterns": [
+            {
+              "begin": "(>)",
+              "beginCaptures": { "1": { "name": "punctuation.definition.tag.end.bikeshed" } },
+              "end": "(?=(?i)</(?:pre|xmp)>)",
+              "patterns": [{ "include": "#propdef-body" }]
+            },
+            { "include": "#html-tag-attributes" }
+          ]
+        },
+        {
+          "begin": "(?i)(<)(pre|xmp)(?=[ \\t]+(?:[^>\"'\\n]|\"[^\"\\n]*\"|'[^'\\n]*')*\\bclass\\s*=\\s*(?:\"[^\"\\n]*\\belementdef\\b[^\"\\n]*\"|'[^'\\n]*\\belementdef\\b[^'\\n]*'|elementdef(?=[ \\t/>]|$)))",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" }
+          },
+          "comment": "An HTML/SVG element definition block.",
+          "end": "(?i)(</)(\\2)(>)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" },
+            "3": { "name": "punctuation.definition.tag.end.bikeshed" }
+          },
+          "name": "meta.block.elementdef.bikeshed",
+          "patterns": [
+            {
+              "begin": "(>)",
+              "beginCaptures": { "1": { "name": "punctuation.definition.tag.end.bikeshed" } },
+              "end": "(?=(?i)</(?:pre|xmp)>)",
+              "patterns": [{ "include": "#elementdef-body" }]
+            },
+            { "include": "#html-tag-attributes" }
+          ]
+        },
+        {
+          "begin": "(?i)(<)(pre|xmp)(?=[ \\t]+(?:[^>\"'\\n]|\"[^\"\\n]*\"|'[^'\\n]*')*\\bclass\\s*=\\s*(?:\"[^\"\\n]*\\b(?:argumentdef|simpledef)\\b[^\"\\n]*\"|'[^'\\n]*\\b(?:argumentdef|simpledef)\\b[^'\\n]*'|(?:argumentdef|simpledef)(?=[ \\t/>]|$)))",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" }
+          },
+          "comment": "An argumentdef or simpledef key/value definition block.",
+          "end": "(?i)(</)(\\2)(>)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" },
+            "3": { "name": "punctuation.definition.tag.end.bikeshed" }
+          },
+          "name": "meta.block.simpledef.bikeshed",
+          "patterns": [
+            {
+              "begin": "(>)",
+              "beginCaptures": { "1": { "name": "punctuation.definition.tag.end.bikeshed" } },
+              "end": "(?=(?i)</(?:pre|xmp)>)",
+              "patterns": [{ "include": "#simpledef-body" }]
+            },
+            { "include": "#html-tag-attributes" }
+          ]
+        },
+        {
+          "begin": "(?i)(<)(pre|xmp)(?=[ \\t]+(?:[^>\"'\\n]|\"[^\"\\n]*\"|'[^'\\n]*')*\\bclass\\s*=\\s*(?:\"[^\"\\n]*\\b(?:anchors|link-defaults|ignored-specs|info|include-code|include-raw|include)\\b[^\"\\n]*\"|'[^'\\n]*\\b(?:anchors|link-defaults|ignored-specs|info|include-code|include-raw|include)\\b[^'\\n]*'|(?:anchors|link-defaults|ignored-specs|info|include-code|include-raw|include)(?=[ \\t/>]|$)))",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" }
+          },
+          "comment": "A Bikeshed InfoTree datablock (anchors, link-defaults, ignored-specs, info, include*).",
+          "end": "(?i)(</)(\\2)(>)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" },
+            "3": { "name": "punctuation.definition.tag.end.bikeshed" }
+          },
+          "name": "meta.block.infotree.bikeshed",
+          "patterns": [
+            {
+              "begin": "(>)",
+              "beginCaptures": { "1": { "name": "punctuation.definition.tag.end.bikeshed" } },
+              "end": "(?=(?i)</(?:pre|xmp)>)",
+              "patterns": [{ "include": "#infotree-body" }]
+            },
+            { "include": "#html-tag-attributes" }
+          ]
+        },
+        {
+          "begin": "(?i)(<)(pre|xmp)(?=[ \\t]+(?:[^>\"'\\n]|\"[^\"\\n]*\"|'[^'\\n]*')*\\bclass\\s*=\\s*(?:\"[^\"\\n]*\\brailroad\\b[^\"\\n]*\"|'[^'\\n]*\\brailroad\\b[^'\\n]*'|railroad(?=[ \\t/>]|$)))",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" }
+          },
+          "comment": "A railroad diagram datablock.",
+          "end": "(?i)(</)(\\2)(>)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" },
+            "3": { "name": "punctuation.definition.tag.end.bikeshed" }
+          },
+          "name": "meta.block.railroad.bikeshed",
+          "patterns": [
+            {
+              "begin": "(>)",
+              "beginCaptures": { "1": { "name": "punctuation.definition.tag.end.bikeshed" } },
+              "end": "(?=(?i)</(?:pre|xmp)>)",
+              "patterns": [{ "include": "#railroad-body" }]
+            },
+            { "include": "#html-tag-attributes" }
+          ]
+        },
+        {
+          "begin": "(?i)(<)(pre|xmp)(?=[ \\t]+(?:[^>\"'\\n]|\"[^\"\\n]*\"|'[^'\\n]*')*\\bclass\\s*=\\s*(?:\"[^\"\\n]*\\bprod\\b[^\"\\n]*\"|'[^'\\n]*\\bprod\\b[^'\\n]*'|prod(?=[ \\t/>]|$)))",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" }
+          },
+          "comment": "A CSS grammar production block (<pre class='prod'>).",
+          "end": "(?i)(</)(\\2)(>)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" },
+            "3": { "name": "punctuation.definition.tag.end.bikeshed" }
+          },
+          "name": "meta.block.production.bikeshed",
+          "patterns": [
+            {
+              "begin": "(>)",
+              "beginCaptures": { "1": { "name": "punctuation.definition.tag.end.bikeshed" } },
+              "end": "(?=(?i)</(?:pre|xmp)>)",
+              "patterns": [{ "include": "#prod-body" }]
+            },
+            { "include": "#html-tag-attributes" }
+          ]
+        },
+        {
+          "begin": "(?i)(<)(pre)(?=[ \\t]+(?:[^>\"'\\n]|\"[^\"\\n]*\"|'[^'\\n]*')*(?:\\bclass\\s*=\\s*(?:\"[^\"\\n]*\\b(?:idl|webidl|lang-idl|lang-webidl)\\b[^\"\\n]*\"|'[^'\\n]*\\b(?:idl|webidl|lang-idl|lang-webidl)\\b[^'\\n]*'|(?:idl|webidl|lang-idl|lang-webidl)(?=[ \\t/>]|$))|\\bhighlight\\s*=\\s*[\"']?(?:idl|webidl)\\b))",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" }
+          },
+          "end": "(?i)(</)(pre)(>)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" },
+            "3": { "name": "punctuation.definition.tag.end.bikeshed" }
+          },
+          "name": "meta.block.idl.bikeshed",
+          "patterns": [
+            {
+              "begin": "(>)",
+              "beginCaptures": { "1": { "name": "punctuation.definition.tag.end.bikeshed" } },
+              "contentName": "meta.embedded.block.webidl",
+              "end": "(?=(?i)</pre>)",
+              "patterns": [{ "include": "source.webidl" }]
+            },
+            { "include": "#html-tag-attributes" }
+          ]
+        },
+        {
+          "begin": "(?i)(<)(xmp)(?=[ \\t]+(?:[^>\"'\\n]|\"[^\"\\n]*\"|'[^'\\n]*')*(?:\\bclass\\s*=\\s*(?:\"[^\"\\n]*\\b(?:idl|webidl|lang-idl|lang-webidl)\\b[^\"\\n]*\"|'[^'\\n]*\\b(?:idl|webidl|lang-idl|lang-webidl)\\b[^'\\n]*'|(?:idl|webidl|lang-idl|lang-webidl)(?=[ \\t/>]|$))|\\bhighlight\\s*=\\s*[\"']?(?:idl|webidl)\\b))",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" }
+          },
+          "end": "(?i)(</)(xmp)(>)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" },
+            "3": { "name": "punctuation.definition.tag.end.bikeshed" }
+          },
+          "name": "meta.block.idl.bikeshed",
+          "patterns": [
+            {
+              "begin": "(>)",
+              "beginCaptures": { "1": { "name": "punctuation.definition.tag.end.bikeshed" } },
+              "contentName": "meta.embedded.block.webidl",
+              "end": "(?=(?i)</xmp>)",
+              "patterns": [{ "include": "source.webidl" }]
+            },
+            { "include": "#html-tag-attributes" }
+          ]
+        },
+        {
+          "begin": "(?i)(<)(pre)(?=[ \\t]+(?:[^>\"'\\n]|\"[^\"\\n]*\"|'[^'\\n]*')*(?:\\bclass\\s*=\\s*(?:\"[^\"\\n]*\\b(?:biblio|highlight-grammar|lang-json)\\b[^\"\\n]*\"|'[^'\\n]*\\b(?:biblio|highlight-grammar|lang-json)\\b[^'\\n]*'|(?:biblio|highlight-grammar|lang-json)(?=[ \\t/>]|$))|\\bhighlight\\s*=\\s*[\"']?json\\b))",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" }
+          },
+          "end": "(?i)(</)(pre)(>)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" },
+            "3": { "name": "punctuation.definition.tag.end.bikeshed" }
+          },
+          "name": "meta.block.json.bikeshed",
+          "patterns": [
+            {
+              "begin": "(>)",
+              "beginCaptures": { "1": { "name": "punctuation.definition.tag.end.bikeshed" } },
+              "contentName": "meta.embedded.block.json",
+              "end": "(?=(?i)</pre>)",
+              "patterns": [{ "include": "source.json" }]
+            },
+            { "include": "#html-tag-attributes" }
+          ]
+        },
+        {
+          "begin": "(?i)(<)(xmp)(?=[ \\t]+(?:[^>\"'\\n]|\"[^\"\\n]*\"|'[^'\\n]*')*(?:\\bclass\\s*=\\s*(?:\"[^\"\\n]*\\b(?:biblio|highlight-grammar|lang-json)\\b[^\"\\n]*\"|'[^'\\n]*\\b(?:biblio|highlight-grammar|lang-json)\\b[^'\\n]*'|(?:biblio|highlight-grammar|lang-json)(?=[ \\t/>]|$))|\\bhighlight\\s*=\\s*[\"']?json\\b))",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" }
+          },
+          "end": "(?i)(</)(xmp)(>)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" },
+            "3": { "name": "punctuation.definition.tag.end.bikeshed" }
+          },
+          "name": "meta.block.json.bikeshed",
+          "patterns": [
+            {
+              "begin": "(>)",
+              "beginCaptures": { "1": { "name": "punctuation.definition.tag.end.bikeshed" } },
+              "contentName": "meta.embedded.block.json",
+              "end": "(?=(?i)</xmp>)",
+              "patterns": [{ "include": "source.json" }]
+            },
+            { "include": "#html-tag-attributes" }
+          ]
+        }
+      ]
+    },
+    "embedded-html-blocks": {
+      "patterns": [
+        {
+          "begin": "(?i)(<)(style)(?=[ \\t\\n\\r>\\[])",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" }
+          },
+          "end": "(?i)(</)(style)(>)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" },
+            "3": { "name": "punctuation.definition.tag.end.bikeshed" }
+          },
+          "name": "meta.block.style.bikeshed",
+          "patterns": [
+            {
+              "begin": "(>)",
+              "beginCaptures": { "1": { "name": "punctuation.definition.tag.end.bikeshed" } },
+              "contentName": "meta.embedded.block.css",
+              "end": "(?=(?i)</style>)",
+              "patterns": [{ "include": "source.css" }]
+            },
+            { "include": "#html-tag-attributes" }
+          ]
+        },
+        {
+          "begin": "(?i)(<)(script)(?=[ \\t\\n\\r>\\[])",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" }
+          },
+          "end": "(?i)(</)(script)(>)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" },
+            "3": { "name": "punctuation.definition.tag.end.bikeshed" }
+          },
+          "name": "meta.block.script.bikeshed",
+          "patterns": [
+            {
+              "begin": "(>)",
+              "beginCaptures": { "1": { "name": "punctuation.definition.tag.end.bikeshed" } },
+              "contentName": "meta.embedded.block.javascript",
+              "end": "(?=(?i)</script>)",
+              "patterns": [{ "include": "source.js" }]
+            },
+            { "include": "#html-tag-attributes" }
+          ]
+        },
+        {
+          "begin": "(?i)(<)(pre)(?=[ \\t]+(?:[^>\"'\\n]|\"[^\"\\n]*\"|'[^'\\n]*')*(?:\\bclass\\s*=\\s*(?:\"[^\"\\n]*\\blang-css\\b[^\"\\n]*\"|'[^'\\n]*\\blang-css\\b[^'\\n]*'|lang-css(?=[ \\t/>]|$))|\\bhighlight\\s*=\\s*[\"']?css\\b))",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" }
+          },
+          "end": "(?i)(</)(pre)(>)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" },
+            "3": { "name": "punctuation.definition.tag.end.bikeshed" }
+          },
+          "name": "meta.block.code.css.bikeshed",
+          "patterns": [
+            {
+              "begin": "(>)",
+              "beginCaptures": { "1": { "name": "punctuation.definition.tag.end.bikeshed" } },
+              "contentName": "meta.embedded.block.css",
+              "end": "(?=(?i)</pre>)",
+              "patterns": [{ "include": "source.css" }]
+            },
+            { "include": "#html-tag-attributes" }
+          ]
+        },
+        {
+          "begin": "(?i)(<)(xmp)(?=[ \\t]+(?:[^>\"'\\n]|\"[^\"\\n]*\"|'[^'\\n]*')*(?:\\bclass\\s*=\\s*(?:\"[^\"\\n]*\\blang-css\\b[^\"\\n]*\"|'[^'\\n]*\\blang-css\\b[^'\\n]*'|lang-css(?=[ \\t/>]|$))|\\bhighlight\\s*=\\s*[\"']?css\\b))",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" }
+          },
+          "end": "(?i)(</)(xmp)(>)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" },
+            "3": { "name": "punctuation.definition.tag.end.bikeshed" }
+          },
+          "name": "meta.block.code.css.bikeshed",
+          "patterns": [
+            {
+              "begin": "(>)",
+              "beginCaptures": { "1": { "name": "punctuation.definition.tag.end.bikeshed" } },
+              "contentName": "meta.embedded.block.css",
+              "end": "(?=(?i)</xmp>)",
+              "patterns": [{ "include": "source.css" }]
+            },
+            { "include": "#html-tag-attributes" }
+          ]
+        },
+        {
+          "begin": "(?i)(<)(pre)(?=[ \\t]+(?:[^>\"'\\n]|\"[^\"\\n]*\"|'[^'\\n]*')*(?:\\bclass\\s*=\\s*(?:\"[^\"\\n]*\\b(?:lang-js|lang-javascript|javascript)\\b[^\"\\n]*\"|'[^'\\n]*\\b(?:lang-js|lang-javascript|javascript)\\b[^'\\n]*'|(?:lang-js|lang-javascript|javascript)(?=[ \\t/>]|$))|\\bhighlight\\s*=\\s*[\"']?(?:js|javascript)\\b))",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" }
+          },
+          "end": "(?i)(</)(pre)(>)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" },
+            "3": { "name": "punctuation.definition.tag.end.bikeshed" }
+          },
+          "name": "meta.block.code.js.bikeshed",
+          "patterns": [
+            {
+              "begin": "(>)",
+              "beginCaptures": { "1": { "name": "punctuation.definition.tag.end.bikeshed" } },
+              "contentName": "meta.embedded.block.javascript",
+              "end": "(?=(?i)</pre>)",
+              "patterns": [{ "include": "source.js" }]
+            },
+            { "include": "#html-tag-attributes" }
+          ]
+        },
+        {
+          "begin": "(?i)(<)(xmp)(?=[ \\t]+(?:[^>\"'\\n]|\"[^\"\\n]*\"|'[^'\\n]*')*(?:\\bclass\\s*=\\s*(?:\"[^\"\\n]*\\b(?:lang-js|lang-javascript|javascript)\\b[^\"\\n]*\"|'[^'\\n]*\\b(?:lang-js|lang-javascript|javascript)\\b[^'\\n]*'|(?:lang-js|lang-javascript|javascript)(?=[ \\t/>]|$))|\\bhighlight\\s*=\\s*[\"']?(?:js|javascript)\\b))",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" }
+          },
+          "end": "(?i)(</)(xmp)(>)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" },
+            "3": { "name": "punctuation.definition.tag.end.bikeshed" }
+          },
+          "name": "meta.block.code.js.bikeshed",
+          "patterns": [
+            {
+              "begin": "(>)",
+              "beginCaptures": { "1": { "name": "punctuation.definition.tag.end.bikeshed" } },
+              "contentName": "meta.embedded.block.javascript",
+              "end": "(?=(?i)</xmp>)",
+              "patterns": [{ "include": "source.js" }]
+            },
+            { "include": "#html-tag-attributes" }
+          ]
+        },
+        {
+          "begin": "(?i)(<)(pre)(?=[ \\t]+(?:[^>\"'\\n]|\"[^\"\\n]*\"|'[^'\\n]*')*(?:\\bclass\\s*=\\s*(?:\"[^\"\\n]*\\b(?:lang-html|lang-markup)\\b[^\"\\n]*\"|'[^'\\n]*\\b(?:lang-html|lang-markup)\\b[^'\\n]*'|(?:lang-html|lang-markup)(?=[ \\t/>]|$))|\\bhighlight\\s*=\\s*[\"']?(?:html|markup)\\b))",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" }
+          },
+          "end": "(?i)(</)(pre)(>)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" },
+            "3": { "name": "punctuation.definition.tag.end.bikeshed" }
+          },
+          "name": "meta.block.code.html.bikeshed",
+          "patterns": [
+            {
+              "begin": "(>)",
+              "beginCaptures": { "1": { "name": "punctuation.definition.tag.end.bikeshed" } },
+              "contentName": "meta.embedded.block.html",
+              "end": "(?=(?i)</pre>)",
+              "patterns": [{ "include": "text.html.basic" }]
+            },
+            { "include": "#html-tag-attributes" }
+          ]
+        },
+        {
+          "begin": "(?i)(<)(xmp)(?=[ \\t]+(?:[^>\"'\\n]|\"[^\"\\n]*\"|'[^'\\n]*')*(?:\\bclass\\s*=\\s*(?:\"[^\"\\n]*\\b(?:lang-html|lang-markup)\\b[^\"\\n]*\"|'[^'\\n]*\\b(?:lang-html|lang-markup)\\b[^'\\n]*'|(?:lang-html|lang-markup)(?=[ \\t/>]|$))|\\bhighlight\\s*=\\s*[\"']?(?:html|markup)\\b))",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" }
+          },
+          "end": "(?i)(</)(xmp)(>)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" },
+            "3": { "name": "punctuation.definition.tag.end.bikeshed" }
+          },
+          "name": "meta.block.code.html.bikeshed",
+          "patterns": [
+            {
+              "begin": "(>)",
+              "beginCaptures": { "1": { "name": "punctuation.definition.tag.end.bikeshed" } },
+              "contentName": "meta.embedded.block.html",
+              "end": "(?=(?i)</xmp>)",
+              "patterns": [{ "include": "text.html.basic" }]
+            },
+            { "include": "#html-tag-attributes" }
+          ]
+        },
+        {
+          "begin": "(?i)(<)(pre)(?=[ \\t]+(?:[^>\"'\\n]|\"[^\"\\n]*\"|'[^'\\n]*')*(?:\\bclass\\s*=\\s*(?:\"[^\"\\n]*\\b(?:lang-sh|lang-bash|lang-shell)\\b[^\"\\n]*\"|'[^'\\n]*\\b(?:lang-sh|lang-bash|lang-shell)\\b[^'\\n]*'|(?:lang-sh|lang-bash|lang-shell)(?=[ \\t/>]|$))|\\bhighlight\\s*=\\s*[\"']?(?:bash|sh|shell)\\b))",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" }
+          },
+          "end": "(?i)(</)(pre)(>)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" },
+            "3": { "name": "punctuation.definition.tag.end.bikeshed" }
+          },
+          "name": "meta.block.code.shell.bikeshed",
+          "patterns": [
+            {
+              "begin": "(>)",
+              "beginCaptures": { "1": { "name": "punctuation.definition.tag.end.bikeshed" } },
+              "contentName": "meta.embedded.block.shell",
+              "end": "(?=(?i)</pre>)",
+              "patterns": [{ "include": "source.shell" }]
+            },
+            { "include": "#html-tag-attributes" }
+          ]
+        },
+        {
+          "begin": "(?i)(<)(xmp)(?=[ \\t\\n\\r>\\[])",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" }
+          },
+          "comment": "Opaque <xmp> block (no Bikeshed shorthands or HTML tags parsed inside).",
+          "end": "(?i)(</)(xmp)(>)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" },
+            "3": { "name": "punctuation.definition.tag.end.bikeshed" }
+          },
+          "name": "meta.block.xmp.bikeshed",
+          "patterns": [
+            {
+              "begin": "(>)",
+              "beginCaptures": { "1": { "name": "punctuation.definition.tag.end.bikeshed" } },
+              "contentName": "markup.raw.block.bikeshed",
+              "end": "(?=(?i)</xmp>)"
+            },
+            { "include": "#html-tag-attributes" }
+          ]
+        },
+        {
+          "begin": "(?i)(<)(pre)(?=[ \\t\\n\\r>\\[])",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" }
+          },
+          "comment": "Opaque <pre> block (shorthands disabled except explicit <l> wrappers).",
+          "end": "(?i)(</)(pre)(>)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" },
+            "3": { "name": "punctuation.definition.tag.end.bikeshed" }
+          },
+          "name": "meta.block.pre.bikeshed",
+          "patterns": [
+            {
+              "begin": "(>)",
+              "beginCaptures": { "1": { "name": "punctuation.definition.tag.end.bikeshed" } },
+              "contentName": "markup.raw.block.bikeshed",
+              "end": "(?=(?i)</pre>)",
+              "patterns": [{ "include": "#html-l" }]
+            },
+            { "include": "#html-tag-attributes" }
+          ]
+        }
+      ]
+    },
+    "metadata-body": {
+      "patterns": [
+        { "include": "#html-comment" },
+        {
+          "captures": { "1": { "name": "string.unquoted.bikeshed" } },
+          "comment": "Indented continuation line for the previous metadata key.",
+          "match": "^[ \\t]+(\\S.*)$"
+        },
+        {
+          "captures": {
+            "1": { "name": "keyword.other.knownKeyName.bikeshed" },
+            "2": { "name": "punctuation.separator.key-value.bikeshed" },
+            "3": { "name": "string.unquoted.bikeshed" }
+          },
+          "comment": "Known Bikeshed metadata keys (matching bikeshed/metadata/keys.py).",
+          "match": "^(ED|TR|URL|(?i:Abstract|Advisement Class|Assertion Class|Assume Explicit For|At Risk|Audience|Block Elements|Boilerplate|Can I Use URL|Canonical URL|CG Maturity|CG Transferred To|Complain About|Custom Warning Text|Custom Warning Title|Dark Mode|Date|Deadline|Default Biblio Display|Default Biblio Status|Default Highlight|Default Ref Status|Die On|Die When|Editor Term|Editor|Expires|External Infotrees|Favicon|Force Crossorigin|Former Editor|Group|H1|Highlight Grammar|Highlight Theme|Ignore Can I Use URL Failure|Ignore MDN Failure|Ignored Terms|Ignored Vars|Image Auto Size|Implementation Report|Include Can I Use Panels|Include MDN Panels|Indent|Infer CSS Dfns|Informative Classes|Inline GitHub Issues|Inline Tag Command|Issue Class|Issue Tracker Template|Issue Tracking|Legacy Highlights|Level|Line Numbers|Link Checker Timeout|Link Defaults|Local Boilerplate|Logo|Mailing List Archives|Mailing List|Markup Shorthands|Max ToC Depth|Metadata Include|Metadata Order|No Abstract|No Editor|Note Class|Opaque Elements|Org|Prepare For TR|Previous Version|Remove Multiple Links|Repository|Required IDs|Revision|Shortname|Slim Build Artifact|Status Text|Status|Test Suite|Text Macro|Title|Toggle Diffs|Tracking Vector Alt Text|Tracking Vector Class|Tracking Vector Image Height|Tracking Vector Image Width|Tracking Vector Image|Tracking Vector Title|Translate IDs|Translation|Use <i> Autolinks|Use Dfn Panels|Version History|Warning|Work Status|WPT Display|WPT Errors|WPT Path Prefix))[ \\t]*(:)[ \\t]*(.*)$"
+        },
+        {
+          "captures": {
+            "1": { "name": "variable.other.customKeyName.bikeshed" },
+            "2": { "name": "punctuation.separator.key-value.bikeshed" },
+            "3": { "name": "string.unquoted.bikeshed" }
+          },
+          "comment": "Custom metadata key prefixed with !.",
+          "match": "^(![^:\\n]+?)[ \\t]*(:)[ \\t]*(.*)$"
+        },
+        {
+          "captures": {
+            "1": { "name": "invalid.illegal.unknownKeyName.bikeshed" },
+            "2": { "name": "punctuation.separator.key-value.bikeshed" },
+            "3": { "name": "string.unquoted.bikeshed" }
+          },
+          "comment": "Unrecognized metadata key.",
+          "match": "^([^:\\s][^:\\n]*?)[ \\t]*(:)[ \\t]*(.*)$"
+        }
+      ]
+    },
+    "propdef-body": {
+      "patterns": [
+        { "include": "#html-comment" },
+        {
+          "begin": "^[ \\t]*(?i:(Value|New values))[ \\t]*(:)",
+          "beginCaptures": {
+            "1": { "name": "keyword.other.keyName.bikeshed" },
+            "2": { "name": "punctuation.separator.key-value.bikeshed" }
+          },
+          "comment": "CSS value definition grammar line inside propdef/descdef.",
+          "end": "$",
+          "patterns": [{ "include": "#prod-body" }]
+        },
+        {
+          "begin": "^[ \\t]*(?i:(Name|For|Initial|Applies to|Inherited|Percentages|Media|Computed value|Animation type|Animatable|Canonical order|Logical property group|Type))[ \\t]*(:)",
+          "beginCaptures": {
+            "1": { "name": "keyword.other.keyName.bikeshed" },
+            "2": { "name": "punctuation.separator.key-value.bikeshed" }
+          },
+          "end": "$",
+          "patterns": [{ "include": "#inline-content" }]
+        },
+        {
+          "begin": "^[ \\t]*([a-zA-Z][\\w -]*?)[ \\t]*(:)",
+          "beginCaptures": {
+            "1": { "name": "variable.other.unknownKeyName.bikeshed" },
+            "2": { "name": "punctuation.separator.key-value.bikeshed" }
+          },
+          "end": "$",
+          "patterns": [{ "include": "#inline-content" }]
+        },
+        { "include": "#prod-body" }
+      ]
+    },
+    "elementdef-body": {
+      "patterns": [
+        { "include": "#html-comment" },
+        {
+          "begin": "^[ \\t]*(?i:(Name|Categories|Contexts|Content model|Attribute groups|Attributes|DOM interfaces))[ \\t]*(:)",
+          "beginCaptures": {
+            "1": { "name": "keyword.other.keyName.bikeshed" },
+            "2": { "name": "punctuation.separator.key-value.bikeshed" }
+          },
+          "end": "$",
+          "patterns": [{ "include": "#inline-content" }]
+        },
+        {
+          "begin": "^[ \\t]*([a-zA-Z][\\w -]*?)[ \\t]*(:)",
+          "beginCaptures": {
+            "1": { "name": "variable.other.unknownKeyName.bikeshed" },
+            "2": { "name": "punctuation.separator.key-value.bikeshed" }
+          },
+          "end": "$",
+          "patterns": [{ "include": "#inline-content" }]
+        },
+        { "include": "#inline-content" }
+      ]
+    },
+    "simpledef-body": {
+      "patterns": [
+        { "include": "#html-comment" },
+        {
+          "begin": "^[ \\t]*([^:\\s][^:\\n]*?)[ \\t]*(:)",
+          "beginCaptures": {
+            "1": { "name": "variable.parameter.def-key.bikeshed" },
+            "2": { "name": "punctuation.separator.key-value.bikeshed" }
+          },
+          "end": "$",
+          "patterns": [{ "include": "#inline-content" }]
+        },
+        { "include": "#inline-content" }
+      ]
+    },
+    "infotree-body": {
+      "patterns": [
+        { "include": "#html-comment" },
+        {
+          "comment": "InfoTree # line comment.",
+          "match": "^[ \\t]*#.*$",
+          "name": "comment.line.number-sign.bikeshed"
+        },
+        {
+          "captures": {
+            "1": { "name": "keyword.other.infotree.bikeshed" },
+            "2": { "name": "punctuation.separator.key-value.bikeshed" },
+            "3": { "name": "string.unquoted.bikeshed" }
+          },
+          "match": "(?:^|(?<=;))[ \\t]*(urlPrefix|url|type|text|spec|shortname|level|for|status|replacedBy|info|path|macros|highlight|line-start|show|line-highlight|line-numbers|no-line-numbers)[ \\t]*(:)[ \\t]*([^;\\n]*)"
+        },
+        {
+          "captures": {
+            "1": { "name": "variable.other.infotree.bikeshed" },
+            "2": { "name": "punctuation.separator.key-value.bikeshed" },
+            "3": { "name": "string.unquoted.bikeshed" }
+          },
+          "match": "(?:^|(?<=;))[ \\t]*([a-zA-Z0-9_-]+)[ \\t]*(:)[ \\t]*([^;\\n]*)"
+        },
+        { "match": ";", "name": "punctuation.terminator.infotree.bikeshed" }
+      ]
+    },
+    "railroad-body": {
+      "patterns": [
+        {
+          "captures": {
+            "1": { "name": "keyword.control.railroad.bikeshed" },
+            "2": { "name": "punctuation.separator.key-value.bikeshed" },
+            "3": { "name": "constant.other.railroad.bikeshed" }
+          },
+          "match": "^[ \\t]*(And|Seq|Sequence|Stack|Or|Choice|Opt|Optional|Plus|OneOrMore|Star|ZeroOrMore)[ \\t]*(:)[ \\t]*(.*)$"
+        },
+        {
+          "captures": {
+            "1": { "name": "support.function.railroad.bikeshed" },
+            "2": { "name": "storage.modifier.railroad.bikeshed" },
+            "3": { "name": "punctuation.separator.key-value.bikeshed" },
+            "4": { "name": "string.unquoted.railroad.bikeshed" }
+          },
+          "match": "^[ \\t]*(Terminal|T|NonTerminal|N|Comment|C|Skip|S)([ \\t]+[\\w \\t]+)?[ \\t]*(:)[ \\t]*(.*)$"
+        }
+      ]
+    },
+    "prod-body": {
+      "patterns": [
+        { "include": "#html-comment" },
+        { "include": "#escape" },
+        { "include": "#character-reference" },
+        {
+          "comment": "CSS grammar production non-terminal.",
+          "captures": {
+            "1": { "name": "punctuation.definition.production.begin.bikeshed" },
+            "3": { "name": "punctuation.definition.production.end.bikeshed" }
+          },
+          "match": "(<<)([^\\s<>\\[\\]]+(?:[ \\t]*\\[(?:[^\\[\\]\\n]|<<[^<>\\n]+>>)*\\][ \\t]*)?)(>>)",
+          "name": "constant.other.production.bikeshed"
+        },
+        { "include": "#html-l" },
+        { "include": "#html-dfn" },
+        { "include": "#html-a" },
+        { "include": "#html-tag" },
+        { "include": "#autolink-dfn" },
+        { "include": "#autolink-css-propdesc" },
+        { "include": "#autolink-css-maybe" },
+        {
+          "comment": "Quoted literal delimiter tokens in CSS grammar (e.g. ',', '+', '#').",
+          "match": "(?<!['\\\\])'[^'\\s]+'",
+          "name": "string.quoted.single.literal.bikeshed"
+        },
+        {
+          "comment": "CSS value definition multipliers and combinators.",
+          "match": "#?\\{\\s*\\d+(?:\\s*,(?:\\s*\\d+)?)?\\s*\\}|(?:&&|\\|\\||[?!#*+|,])(?!')",
+          "name": "keyword.operator.css-grammar.bikeshed"
+        }
+      ]
+    },
+    "markdown-blocks": {
+      "patterns": [
+        {
+          "begin": "^[ \\t]*(#{1,6})[ \\t]+(?=\\S)",
+          "beginCaptures": { "1": { "name": "punctuation.definition.heading.bikeshed" } },
+          "comment": "Markdown ATX heading (with optional closing #s and {#id}).",
+          "end": "$",
+          "name": "markup.heading.bikeshed",
+          "patterns": [
+            {
+              "captures": {
+                "1": { "name": "punctuation.definition.heading.bikeshed" },
+                "2": { "name": "punctuation.definition.heading.id.bikeshed" },
+                "3": { "name": "entity.other.attribute-name.id.bikeshed" },
+                "4": { "name": "punctuation.definition.heading.id.bikeshed" }
+              },
+              "match": "([ \\t]+#{1,6})?[ \\t]*(\\{#)([^ }\\n]+)(\\})[ \\t]*$"
+            },
+            { "match": "[ \\t]+#{1,6}[ \\t]*$", "name": "punctuation.definition.heading.bikeshed" },
+            { "include": "#inline-content" }
+          ]
+        },
+        {
+          "comment": "Setext H2 heading underline.",
+          "match": "^[ \\t]*={3,}[ \\t]*$",
+          "name": "markup.heading.setext.bikeshed"
+        },
+        {
+          "comment": "Horizontal rule or Setext H3 underline.",
+          "match": "^[ \\t]*(?:(?:\\*[ \\t]*){3,}|(?:-[ \\t]*){3,}|(?:_[ \\t]*){3,})$",
+          "name": "meta.separator.bikeshed"
+        },
+        {
+          "captures": {
+            "1": { "name": "keyword.other.admonition.bikeshed" },
+            "2": { "name": "punctuation.definition.issue.begin.bikeshed" },
+            "3": { "name": "constant.other.issue-link.bikeshed" },
+            "4": { "name": "punctuation.definition.issue.end.bikeshed" },
+            "5": { "name": "punctuation.separator.admonition.bikeshed" }
+          },
+          "comment": "Remote issue paragraph marker: Issue(id):.",
+          "match": "^[ \\t]*(?i:(Issue))(\\()([^)\\n]+)(\\))(:)"
+        },
+        {
+          "captures": { "1": { "name": "keyword.other.admonition.bikeshed" } },
+          "comment": "Admonition paragraph markers (Note:, Note,, Issue:, Assert:, Advisement:).",
+          "match": "^[ \\t]*(?i:(Note[:,]|Issue:|Assert:|Advisement:))(?=[ \\t]|$)"
+        },
+        {
+          "captures": { "1": { "name": "punctuation.definition.quote.begin.bikeshed" } },
+          "comment": "Markdown blockquote prefix.",
+          "match": "^[ \\t]*(>+)(?=[ \\t]|$)"
+        },
+        {
+          "captures": { "1": { "name": "punctuation.definition.list.begin.bikeshed" } },
+          "comment": "Markdown bulleted or numbered list item marker.",
+          "match": "^[ \\t]*([*+-]|-?[0-9]+\\.)(?=[ \\t]+)"
+        },
+        {
+          "captures": { "1": { "name": "keyword.operator.definition-list.bikeshed" } },
+          "comment": "Bikeshed Markdown definition list marker (: or ::).",
+          "match": "^[ \\t]*(:{1,2})(?=[ \\t]+)"
+        }
+      ]
+    },
+    "inline-content": {
+      "patterns": [
+        { "include": "#html-comment" },
+        { "include": "#escape" },
+        { "include": "#character-reference" },
+        { "include": "#inline-code" },
+        { "include": "#autolinks" },
+        { "include": "#html-l" },
+        { "include": "#html-heading" },
+        { "include": "#html-dfn" },
+        { "include": "#html-a" },
+        { "include": "#html-tag" },
+        { "include": "#autolink-css-propdesc" },
+        { "include": "#autolink-css-maybe" },
+        { "include": "#shorthand-variable" },
+        { "include": "#text-macro" },
+        { "include": "#markdown-link" },
+        { "include": "#markdown-emphasis" },
+        { "include": "#heading-id" }
+      ]
+    },
+    "inline-in-heading": {
+      "patterns": [
+        { "include": "#html-comment" },
+        { "include": "#escape" },
+        { "include": "#character-reference" },
+        { "include": "#inline-code" },
+        { "include": "#autolinks" },
+        { "include": "#html-l" },
+        { "include": "#html-dfn" },
+        { "include": "#html-a" },
+        { "include": "#html-tag" },
+        { "include": "#autolink-css-propdesc" },
+        { "include": "#autolink-css-maybe" },
+        { "include": "#shorthand-variable" },
+        { "include": "#text-macro" },
+        { "include": "#markdown-link" },
+        { "include": "#markdown-emphasis" },
+        { "include": "#heading-id" }
+      ]
+    },
+    "inline-in-link": {
+      "patterns": [
+        { "include": "#html-comment" },
+        { "include": "#escape" },
+        { "include": "#character-reference" },
+        { "include": "#inline-code" },
+        { "include": "#html-dfn" },
+        { "include": "#html-tag" },
+        { "include": "#shorthand-variable" },
+        { "include": "#text-macro" },
+        { "include": "#markdown-emphasis" }
+      ]
+    },
+    "inline-in-dfn": {
+      "patterns": [
+        { "include": "#html-comment" },
+        { "include": "#escape" },
+        { "include": "#character-reference" },
+        { "include": "#inline-code" },
+        { "include": "#html-tag" },
+        { "include": "#shorthand-variable" },
+        { "include": "#text-macro" },
+        { "include": "#markdown-emphasis" }
+      ]
+    },
+    "inline-code": {
+      "patterns": [
+        {
+          "captures": {
+            "1": { "name": "punctuation.definition.raw.bikeshed" },
+            "2": { "name": "punctuation.definition.raw.bikeshed" }
+          },
+          "comment": "Multi-backtick inline code span (3+ backticks).",
+          "match": "(?<!`)(`{3,})(?!`).+?(?<!`)(\\1)(?!`)",
+          "name": "markup.inline.raw.bikeshed"
+        },
+        {
+          "captures": {
+            "1": { "name": "punctuation.definition.raw.bikeshed" },
+            "2": { "name": "punctuation.definition.raw.bikeshed" }
+          },
+          "comment": "Double-backtick inline code span.",
+          "match": "(?<!`)(``)(?!`)(?:[^`\\n]|`(?!`))+?(?<!`)(``)(?!`)",
+          "name": "markup.inline.raw.bikeshed"
+        },
+        {
+          "captures": {
+            "1": { "name": "punctuation.definition.raw.bikeshed" },
+            "2": { "name": "punctuation.definition.raw.bikeshed" }
+          },
+          "comment": "Single-backtick inline code span.",
+          "match": "(?<!`)(`)(?!`)[^`\\n]+(`)(?!`)",
+          "name": "markup.inline.raw.bikeshed"
+        }
+      ]
+    },
+    "autolinks": {
+      "patterns": [
+        { "include": "#autolink-production" },
+        { "include": "#autolink-markup" },
+        { "include": "#autolink-idl" },
+        { "include": "#autolink-cddl" },
+        { "include": "#autolink-dfn" },
+        { "include": "#autolink-abstract-op" },
+        { "include": "#autolink-http-header" },
+        { "include": "#autolink-biblio-section" },
+        { "include": "#autolink-repo-issue" }
+      ]
+    },
+    "autolink-target-parts": {
+      "patterns": [
+        {
+          "captures": {
+            "1": { "name": "punctuation.separator.type.bikeshed" },
+            "2": { "name": "storage.type.autolink.bikeshed" }
+          },
+          "match": "(!!)([\\w-]+)"
+        },
+        { "match": "/", "name": "punctuation.separator.namespace.bikeshed" }
+      ]
+    },
+    "autolink-production": {
+      "captures": {
+        "1": { "name": "punctuation.definition.autolink.begin.bikeshed" },
+        "3": { "name": "punctuation.definition.autolink.end.bikeshed" }
+      },
+      "comment": "CSS grammar production autolink (<<type>>, <<'prop'>>, <<func()>>, <<@rule>>, <<type [0, 10]>>, <<type [<<arg>>]>>).",
+      "match": "(<<)([^\\s<>\\[\\]]+(?:[ \\t]*\\[(?:[^\\[\\]\\n]|<<[^<>\\n]+>>)*\\][ \\t]*)?)(>>)",
+      "name": "string.quoted.double.production.bikeshed"
+    },
+    "autolink-markup": {
+      "begin": "(<\\{)(?!\\{)",
+      "beginCaptures": { "1": { "name": "punctuation.definition.autolink.begin.bikeshed" } },
+      "comment": "HTML/SVG element, attribute, or attribute-value autolink (<{el/attr/val|text}>).",
+      "end": "(\\}>)|(?=^\\s*$|</?(?:p|div|li|dt|dd|tr|td|th|h[1-6]|ul|ol|dl|table|section|blockquote|pre|xmp)\\b)",
+      "endCaptures": { "1": { "name": "punctuation.definition.autolink.end.bikeshed" } },
+      "name": "string.quoted.double.markup.bikeshed",
+      "patterns": [
+        {
+          "begin": "(\\|)",
+          "beginCaptures": { "1": { "name": "punctuation.separator.link-text.bikeshed" } },
+          "end": "(?=\\}>|^\\s*$|</?(?:p|div|li|dt|dd|tr|td|th|h[1-6]|ul|ol|dl|table|section|blockquote|pre|xmp)\\b)",
+          "patterns": [{ "include": "#inline-in-link" }]
+        },
+        { "include": "#autolink-target-parts" }
+      ]
+    },
+    "autolink-idl": {
+      "begin": "(\\{\\{)(?!\\{|\\})",
+      "beginCaptures": { "1": { "name": "punctuation.definition.autolink.begin.bikeshed" } },
+      "comment": "WebIDL autolink ({{Interface/member!!type|text}}).",
+      "end": "(\\}\\})|(?=^\\s*$|</?(?:p|div|li|dt|dd|tr|td|th|h[1-6]|ul|ol|dl|table|section|blockquote|pre|xmp)\\b)",
+      "endCaptures": { "1": { "name": "punctuation.definition.autolink.end.bikeshed" } },
+      "name": "string.quoted.double.idl.bikeshed",
+      "patterns": [
+        {
+          "begin": "(\\|)",
+          "beginCaptures": { "1": { "name": "punctuation.separator.link-text.bikeshed" } },
+          "end": "(?=\\}\\}|^\\s*$|</?(?:p|div|li|dt|dd|tr|td|th|h[1-6]|ul|ol|dl|table|section|blockquote|pre|xmp)\\b)",
+          "patterns": [{ "include": "#inline-in-link" }]
+        },
+        { "include": "#autolink-target-parts" }
+      ]
+    },
+    "autolink-cddl": {
+      "begin": "(\\{\\^)",
+      "beginCaptures": { "1": { "name": "punctuation.definition.autolink.begin.bikeshed" } },
+      "comment": "CDDL autolink ({^type/key!!type|text^}).",
+      "end": "(\\^\\})|(?=^\\s*$|</?(?:p|div|li|dt|dd|tr|td|th|h[1-6]|ul|ol|dl|table|section|blockquote|pre|xmp)\\b)",
+      "endCaptures": { "1": { "name": "punctuation.definition.autolink.end.bikeshed" } },
+      "name": "string.quoted.double.cddl.bikeshed",
+      "patterns": [
+        {
+          "begin": "(\\|)",
+          "beginCaptures": { "1": { "name": "punctuation.separator.link-text.bikeshed" } },
+          "end": "(?=\\^\\}|^\\s*$|</?(?:p|div|li|dt|dd|tr|td|th|h[1-6]|ul|ol|dl|table|section|blockquote|pre|xmp)\\b)",
+          "patterns": [{ "include": "#inline-in-link" }]
+        },
+        { "include": "#autolink-target-parts" }
+      ]
+    },
+    "autolink-dfn": {
+      "begin": "(\\[=)",
+      "beginCaptures": { "1": { "name": "punctuation.definition.autolink.begin.bikeshed" } },
+      "comment": "Dfn autolink ([=for/term|text=]).",
+      "end": "(=\\])|(?=^\\s*$|</?(?:p|div|li|dt|dd|tr|td|th|h[1-6]|ul|ol|dl|table|section|blockquote|pre|xmp)\\b)",
+      "endCaptures": { "1": { "name": "punctuation.definition.autolink.end.bikeshed" } },
+      "name": "string.quoted.double.dfn.bikeshed",
+      "patterns": [
+        {
+          "begin": "(\\|)",
+          "beginCaptures": { "1": { "name": "punctuation.separator.link-text.bikeshed" } },
+          "end": "(?==\\]|^\\s*$|</?(?:p|div|li|dt|dd|tr|td|th|h[1-6]|ul|ol|dl|table|section|blockquote|pre|xmp)\\b)",
+          "patterns": [{ "include": "#inline-in-link" }]
+        },
+        { "include": "#autolink-target-parts" }
+      ]
+    },
+    "autolink-abstract-op": {
+      "begin": "(\\[\\$)",
+      "beginCaptures": { "1": { "name": "punctuation.definition.autolink.begin.bikeshed" } },
+      "comment": "Abstract operation autolink ([$op|text$]).",
+      "end": "(\\$\\])|(?=^\\s*$|</?(?:p|div|li|dt|dd|tr|td|th|h[1-6]|ul|ol|dl|table|section|blockquote|pre|xmp)\\b)",
+      "endCaptures": { "1": { "name": "punctuation.definition.autolink.end.bikeshed" } },
+      "name": "string.quoted.double.abstract-op.bikeshed",
+      "patterns": [
+        {
+          "begin": "(\\|)",
+          "beginCaptures": { "1": { "name": "punctuation.separator.link-text.bikeshed" } },
+          "end": "(?=\\$\\]|^\\s*$|</?(?:p|div|li|dt|dd|tr|td|th|h[1-6]|ul|ol|dl|table|section|blockquote|pre|xmp)\\b)",
+          "patterns": [{ "include": "#inline-in-link" }]
+        },
+        { "include": "#autolink-target-parts" }
+      ]
+    },
+    "autolink-http-header": {
+      "begin": "(\\[:)",
+      "beginCaptures": { "1": { "name": "punctuation.definition.autolink.begin.bikeshed" } },
+      "comment": "HTTP header autolink ([:Header:], [::pseudo-header:], [:Header|text:]).",
+      "end": "(:\\])|(?=^\\s*$|</?(?:p|div|li|dt|dd|tr|td|th|h[1-6]|ul|ol|dl|table|section|blockquote|pre|xmp)\\b)",
+      "endCaptures": { "1": { "name": "punctuation.definition.autolink.end.bikeshed" } },
+      "name": "string.quoted.double.http-header.bikeshed",
+      "patterns": [
+        {
+          "begin": "(\\|)",
+          "beginCaptures": { "1": { "name": "punctuation.separator.link-text.bikeshed" } },
+          "end": "(?=:\\]|^\\s*$|</?(?:p|div|li|dt|dd|tr|td|th|h[1-6]|ul|ol|dl|table|section|blockquote|pre|xmp)\\b)",
+          "patterns": [{ "include": "#inline-in-link" }]
+        },
+        { "include": "#autolink-target-parts" }
+      ]
+    },
+    "autolink-biblio-section": {
+      "begin": "(?<!\\\\)(\\[\\[)(?=(?:!?[\\w.+-]+(?:\\s+(?:current|snapshot|inline|index|direct|obsolete))*|[\\w.+-]*(?:(?:/[\\w.+-]*)?#[\\w.+-]+|/[\\w.+-]+))(?:\\||\\]\\]))",
+      "beginCaptures": { "1": { "name": "punctuation.definition.autolink.begin.bikeshed" } },
+      "comment": "Bibliography and section autolinks ([[SPEC]], [[!SPEC]], [[#sec]], [[SPEC#sec|text]]).",
+      "end": "(\\]\\])|(?=^\\s*$|</?(?:p|div|li|dt|dd|tr|td|th|h[1-6]|ul|ol|dl|table|section|blockquote|pre|xmp)\\b)",
+      "endCaptures": { "1": { "name": "punctuation.definition.autolink.end.bikeshed" } },
+      "name": "constant.other.biblioLink.bikeshed",
+      "patterns": [
+        {
+          "begin": "(\\|)",
+          "beginCaptures": { "1": { "name": "punctuation.separator.link-text.bikeshed" } },
+          "end": "(?=\\]\\]|^\\s*$|</?(?:p|div|li|dt|dd|tr|td|th|h[1-6]|ul|ol|dl|table|section|blockquote|pre|xmp)\\b)",
+          "patterns": [{ "include": "#inline-in-link" }]
+        },
+        { "match": "(?<=\\[\\[)!", "name": "keyword.operator.normative.bikeshed" },
+        {
+          "match": "\\b(?:current|snapshot|inline|index|direct|obsolete)\\b",
+          "name": "storage.modifier.biblio.bikeshed"
+        }
+      ]
+    },
+    "autolink-repo-issue": {
+      "captures": {
+        "1": { "name": "punctuation.definition.autolink.begin.bikeshed" },
+        "3": { "name": "punctuation.definition.autolink.end.bikeshed" }
+      },
+      "comment": "Repository issue link (<#123> or <org/repo#123>).",
+      "match": "(<)((?:[a-zA-Z][a-zA-Z0-9._-]*/[a-zA-Z][a-zA-Z0-9._-]*)?#[0-9]{1,10})(>)",
+      "name": "constant.other.issue-link.bikeshed"
+    },
+    "autolink-css-propdesc": {
+      "captures": {
+        "1": { "name": "punctuation.definition.autolink.begin.bikeshed" },
+        "3": { "name": "punctuation.separator.namespace.bikeshed" },
+        "5": { "name": "punctuation.separator.type.bikeshed" },
+        "6": { "name": "storage.type.autolink.bikeshed" },
+        "7": { "name": "punctuation.definition.autolink.end.bikeshed" }
+      },
+      "comment": "CSS property or descriptor autolink ('prop', '@rule/desc', '/prop', 'prop!!descriptor', '--custom', 'margin-*').",
+      "match": "(?<![\\w'\\\\])(')(?!-')(?:(@[\\w\\[\\]-]+|)(/))?([\\w*\\[\\]-]+)(?:(!!)([\\w\\[\\]-]+))?(')",
+      "name": "string.quoted.single.bikeshed"
+    },
+    "autolink-css-maybe": {
+      "begin": "(?<![='\\\\])('')(?!['\\s])(?=(?>[^'\\n]+|'(?!'))+(?<!\\s)'')",
+      "beginCaptures": { "1": { "name": "punctuation.definition.autolink.begin.bikeshed" } },
+      "comment": "CSS maybe autolink and inline CSS shorthand (''value'', ''for/value!!type'', ''prop: value''). Requires same-line closing '' to prevent runaway highlighting.",
+      "end": "('')|$",
+      "endCaptures": { "1": { "name": "punctuation.definition.autolink.end.bikeshed" } },
+      "name": "string.quoted.double.css-maybe.bikeshed",
+      "patterns": [
+        {
+          "captures": {
+            "1": { "name": "support.type.property-name.bikeshed" },
+            "2": { "name": "punctuation.separator.namespace.bikeshed" },
+            "3": { "name": "support.type.property-name.bikeshed" },
+            "4": { "name": "punctuation.separator.key-value.bikeshed" }
+          },
+          "comment": "Property/descriptor declaration prefix inside ''prop: value''.",
+          "match": "\\G(?:(@[\\w-]+)(/))?([\\w-]+)(:)(?=[ \\t])"
+        },
+        { "include": "#autolink-production" },
+        { "include": "#character-reference" },
+        { "include": "#html-tag" },
+        { "include": "#autolink-target-parts" }
+      ]
+    },
+    "shorthand-variable": {
+      "captures": {
+        "1": { "name": "punctuation.definition.variable.bikeshed" },
+        "3": { "name": "punctuation.definition.variable.bikeshed" }
+      },
+      "comment": "Algorithm variable shorthand (|var|).",
+      "match": "(?<![|\\\\])(\\|)(\\w(?:[\\w \\t-]*\\w)?)(\\|)",
+      "name": "variable.parameter.bikeshed"
+    },
+    "text-macro": {
+      "captures": {
+        "1": { "name": "punctuation.definition.macro.begin.bikeshed" },
+        "3": { "name": "keyword.operator.optional.bikeshed" },
+        "4": { "name": "punctuation.definition.macro.end.bikeshed" }
+      },
+      "comment": "Bikeshed text macro ([MACRO] or [MACRO?]).",
+      "match": "(?<![\\[\\\\])(\\[)([A-Z0-9-]*[A-Z][A-Z0-9-]*)(\\??)(\\])",
+      "name": "constant.language.bikeshed"
+    },
+    "markdown-link": {
+      "begin": "(?<![\\[\\\\])(\\[)(?![=$:\\[\\]^])(?=(?:[^\\[\\]\\n]|`[^`\\n]+`)+\\]\\([^\\)\\n]*\\))",
+      "beginCaptures": { "1": { "name": "punctuation.definition.string.begin.bikeshed" } },
+      "comment": "Inline Markdown link ([text](url \"title\")).",
+      "end": "(\\])(\\()(<[^>\\n]*>|(?:[^()\\s]|\\([^()\\s]*\\))*)(?:[ \\t]+(\"[^\"\\n]*\"|'[^'\\n]*'))?(\\))|$",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.string.end.bikeshed" },
+        "2": { "name": "punctuation.definition.metadata.begin.bikeshed" },
+        "3": { "name": "markup.underline.link.bikeshed" },
+        "4": { "name": "string.other.link.description.bikeshed" },
+        "5": { "name": "punctuation.definition.metadata.end.bikeshed" }
+      },
+      "name": "meta.link.inline.markdown.bikeshed",
+      "contentName": "string.other.link.title.bikeshed",
+      "patterns": [{ "include": "#inline-in-link" }]
+    },
+    "markdown-emphasis": {
+      "patterns": [
+        {
+          "captures": {
+            "1": { "name": "punctuation.definition.bold.bikeshed" },
+            "2": { "name": "punctuation.definition.bold.bikeshed" }
+          },
+          "match": "(?<!\\\\)(\\*\\*\\*)(?![\\s*])(?:[^*\\n]|\\*(?!\\*\\*))+?(?<![\\s*])(\\*\\*\\*)",
+          "name": "markup.bold.italic.bikeshed"
+        },
+        {
+          "captures": {
+            "1": { "name": "punctuation.definition.bold.bikeshed" },
+            "2": { "name": "punctuation.definition.bold.bikeshed" }
+          },
+          "match": "(?<![\\\\*])(\\*\\*)(?![\\s*])(?:[^*\\n]|\\*(?!\\*))+?(?<![\\s*])(\\*\\*)(?!\\*)",
+          "name": "markup.bold.bikeshed"
+        },
+        {
+          "captures": {
+            "1": { "name": "punctuation.definition.italic.bikeshed" },
+            "2": { "name": "punctuation.definition.italic.bikeshed" }
+          },
+          "match": "(?<![\\\\*])(\\*)(?![\\s*])[^*\\n]+(?<![\\s*])(\\*)(?!\\*)",
+          "name": "markup.italic.bikeshed"
+        }
+      ]
+    },
+    "heading-id": {
+      "captures": {
+        "1": { "name": "punctuation.definition.heading.id.bikeshed" },
+        "2": { "name": "entity.other.attribute-name.id.bikeshed" },
+        "3": { "name": "punctuation.definition.heading.id.bikeshed" }
+      },
+      "comment": "Markdown Extra heading ID suffix ({#id}).",
+      "match": "(\\{#)([^ }\\n]+)(\\})[ \\t]*$"
+    },
+    "html-l": {
+      "begin": "(?i)(<)(l)(?=[ \\t\\n\\r>\\[])",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+        "2": { "name": "entity.name.tag.bikeshed" }
+      },
+      "comment": "Bikeshed <l> autolink wrapper element.",
+      "end": "(?i)(</)(l)(>)|(?=^\\s*$)",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+        "2": { "name": "entity.name.tag.bikeshed" },
+        "3": { "name": "punctuation.definition.tag.end.bikeshed" }
+      },
+      "name": "meta.element.l.bikeshed",
+      "patterns": [
+        {
+          "begin": "(>)",
+          "beginCaptures": { "1": { "name": "punctuation.definition.tag.end.bikeshed" } },
+          "end": "(?=(?i)</l>|^\\s*$)",
+          "patterns": [
+            { "include": "#autolinks" },
+            { "include": "#autolink-css-propdesc" },
+            { "include": "#autolink-css-maybe" }
+          ]
+        },
+        { "include": "#html-tag-attributes" }
+      ]
+    },
+    "html-heading": {
+      "begin": "(?i)(<)(h[1-6])(?=[ \\t\\n\\r>\\[])",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+        "2": { "name": "entity.name.tag.bikeshed" }
+      },
+      "comment": "HTML section heading (<h1>..<h6>).",
+      "end": "(?i)(</)(h[1-6])(>)|(?=^\\s*$)",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+        "2": { "name": "entity.name.tag.bikeshed" },
+        "3": { "name": "punctuation.definition.tag.end.bikeshed" }
+      },
+      "name": "meta.element.heading.bikeshed",
+      "patterns": [
+        {
+          "begin": "(>)",
+          "beginCaptures": { "1": { "name": "punctuation.definition.tag.end.bikeshed" } },
+          "contentName": "markup.heading.bikeshed",
+          "end": "(?=(?i)</h[1-6]>|^\\s*$)",
+          "patterns": [{ "include": "#inline-in-heading" }]
+        },
+        { "include": "#html-tag-attributes" }
+      ]
+    },
+    "html-dfn": {
+      "begin": "(?i)(<)(dfn)(?=[ \\t\\n\\r>\\[])",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+        "2": { "name": "entity.name.tag.bikeshed" }
+      },
+      "comment": "Term or production definition (<dfn>...</dfn>).",
+      "end": "(?i)(</)(dfn)(>)",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+        "2": { "name": "entity.name.tag.bikeshed" },
+        "3": { "name": "punctuation.definition.tag.end.bikeshed" }
+      },
+      "name": "meta.element.dfn.bikeshed",
+      "patterns": [
+        {
+          "begin": "(>)",
+          "beginCaptures": { "1": { "name": "punctuation.definition.tag.end.bikeshed" } },
+          "contentName": "variable.parameter.definition.bikeshed",
+          "end": "(?=(?i)</dfn>)",
+          "patterns": [{ "include": "#inline-in-dfn" }]
+        },
+        { "include": "#html-tag-attributes" }
+      ]
+    },
+    "html-a": {
+      "begin": "(?i)(<)(a)(?=[ \\t\\n\\r>\\[])",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+        "2": { "name": "entity.name.tag.bikeshed" }
+      },
+      "comment": "Manual autolinks and HTML links (<a>...</a>).",
+      "end": "(?i)(</)(a)(>)|(?=^\\s*$)",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+        "2": { "name": "entity.name.tag.bikeshed" },
+        "3": { "name": "punctuation.definition.tag.end.bikeshed" }
+      },
+      "name": "meta.element.a.bikeshed",
+      "patterns": [
+        {
+          "begin": "(>)",
+          "beginCaptures": { "1": { "name": "punctuation.definition.tag.end.bikeshed" } },
+          "contentName": "string.quoted.double.link.bikeshed",
+          "end": "(?=(?i)</a>|^\\s*$)",
+          "patterns": [{ "include": "#inline-in-link" }]
+        },
+        { "include": "#html-tag-attributes" }
+      ]
+    },
+    "html-tag": {
+      "patterns": [
+        {
+          "captures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" },
+            "3": { "name": "punctuation.definition.tag.end.bikeshed" }
+          },
+          "comment": "HTML closing tag.",
+          "match": "(</)([a-zA-Z][a-zA-Z0-9._-]*)[ \\t]*(>)",
+          "name": "meta.tag.end.bikeshed"
+        },
+        {
+          "begin": "(<)([a-zA-Z][a-zA-Z0-9._-]*)(?=[ \\t\\n\\r/>\\[])",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.bikeshed" },
+            "2": { "name": "entity.name.tag.bikeshed" }
+          },
+          "comment": "HTML opening or self-closing tag.",
+          "end": "(/?>)",
+          "endCaptures": { "1": { "name": "punctuation.definition.tag.end.bikeshed" } },
+          "name": "meta.tag.start.bikeshed",
+          "patterns": [{ "include": "#html-tag-attributes" }]
+        }
+      ]
+    },
+    "html-tag-attributes": {
+      "patterns": [
+        { "include": "#text-macro" },
+        {
+          "begin": "([a-zA-Z0-9._:-]+)[ \\t]*(=)[ \\t]*(\")",
+          "beginCaptures": {
+            "1": { "name": "entity.other.attribute-name.bikeshed" },
+            "2": { "name": "punctuation.separator.key-value.bikeshed" },
+            "3": { "name": "punctuation.definition.string.begin.bikeshed" }
+          },
+          "contentName": "string.quoted.double.html.bikeshed",
+          "end": "(\")",
+          "endCaptures": { "1": { "name": "punctuation.definition.string.end.bikeshed" } },
+          "patterns": [
+            { "include": "#text-macro" },
+            { "include": "#character-reference" }
+          ]
+        },
+        {
+          "begin": "([a-zA-Z0-9._:-]+)[ \\t]*(=)[ \\t]*(')",
+          "beginCaptures": {
+            "1": { "name": "entity.other.attribute-name.bikeshed" },
+            "2": { "name": "punctuation.separator.key-value.bikeshed" },
+            "3": { "name": "punctuation.definition.string.begin.bikeshed" }
+          },
+          "contentName": "string.quoted.single.html.bikeshed",
+          "end": "(')",
+          "endCaptures": { "1": { "name": "punctuation.definition.string.end.bikeshed" } },
+          "patterns": [
+            { "include": "#text-macro" },
+            { "include": "#character-reference" }
+          ]
+        },
+        {
+          "captures": {
+            "1": { "name": "entity.other.attribute-name.bikeshed" },
+            "2": { "name": "punctuation.separator.key-value.bikeshed" },
+            "3": { "name": "string.unquoted.html.bikeshed" }
+          },
+          "match": "([a-zA-Z0-9._:-]+)[ \\t]*(=)[ \\t]*([^\\s\"'<>`=/]+)"
+        },
+        { "match": "[a-zA-Z0-9._:-]+", "name": "entity.other.attribute-name.bikeshed" }
+      ]
+    }
+  },
+  "scopeName": "source.bikeshed",
+  "uuid": "7c40ac90-bd9b-11e2-9e96-0800200c9a66"
+}
