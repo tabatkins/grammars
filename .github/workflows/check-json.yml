@@ -28,4 +28,4 @@ jobs:
             echo "No JSON files found in grammars/"
             exit 0
           fi
-          python3 .github/fmt_json.py --check "${files[@]}"
+          python3 tools/fmt_json.py --check "${files[@]}"
