@@ -13,7 +13,7 @@ Auto-generated PLIST versions live in `sublime-plist/*.tmLanguage`, auto-created
 
 ## Local git hook
 
-To check staged `grammars/*.json` files automatically before committing, enable the tracked git hooks once per clone:
+To check staged `grammars/*.json` formatting and `sublime-plist/*.tmLanguage` sync automatically before committing, enable the tracked git hooks once per clone:
 
 ```sh
 git config core.hooksPath .githooks

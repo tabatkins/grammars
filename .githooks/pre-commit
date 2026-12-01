@@ -2,9 +2,21 @@
 set -euo pipefail
 
 repo_root="$(git rev-parse --show-toplevel)"
+cd "$repo_root"
+
 formatter="$repo_root/tools/fmt_json.py"
+converter="$repo_root/tools/json_to_plist.py"
+
+tmp_dir=""
+cleanup() {
+  if [[ -n "$tmp_dir" ]]; then
+    rm -rf "$tmp_dir"
+  fi
+}
+trap cleanup EXIT
 
 unformatted=()
+invalid_json=0
 failed=0
 
 while IFS= read -r -d '' file; do
@@ -14,6 +26,7 @@ while IFS= read -r -d '' file; do
     unformatted+=("$file")
     failed=1
   elif (( status != 0 )); then
+    invalid_json=1
     failed=1
   fi
 done < <(git diff --cached --name-only -z --diff-filter=ACMR -- ':(glob)grammars/*.json')
@@ -22,6 +35,22 @@ if (( ${#unformatted[@]} > 0 )); then
   printf 'Run `python3 tools/fmt_json.py -i' >&2
   printf ' %q' "${unformatted[@]}" >&2
   printf '` and re-stage to fix formatting.\n' >&2
+fi
+
+if (( invalid_json == 0 )) && ! git diff --cached --quiet -- ':(glob)grammars/*.json' ':(glob)sublime-plist/*.tmLanguage' 'tools/json_to_plist.py'; then
+  tmp_dir="$(mktemp -d)"
+  mkdir -p "$tmp_dir/grammars" "$tmp_dir/sublime-plist"
+  git ls-files -z -- ':(glob)grammars/*.json' ':(glob)sublime-plist/*.tmLanguage' \
+    | git checkout-index --prefix="$tmp_dir/" --stdin -z
+
+  plist_status=0
+  (cd "$tmp_dir" && python3 "$converter" --check) || plist_status=$?
+  if (( plist_status == 1 )); then
+    echo "Remember to stage updated files in sublime-plist/ before committing." >&2
+    failed=1
+  elif (( plist_status != 0 )); then
+    failed=1
+  fi
 fi
 
 exit "$failed"
