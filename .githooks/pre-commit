@@ -2,7 +2,7 @@
 set -euo pipefail
 
 repo_root="$(git rev-parse --show-toplevel)"
-formatter="$repo_root/.github/fmt_json.py"
+formatter="$repo_root/tools/fmt_json.py"
 
 unformatted=()
 failed=0
@@ -19,7 +19,7 @@ while IFS= read -r -d '' file; do
 done < <(git diff --cached --name-only -z --diff-filter=ACMR -- ':(glob)grammars/*.json')
 
 if (( ${#unformatted[@]} > 0 )); then
-  printf 'Run `python3 .github/fmt_json.py -i' >&2
+  printf 'Run `python3 tools/fmt_json.py -i' >&2
   printf ' %q' "${unformatted[@]}" >&2
   printf '` and re-stage to fix formatting.\n' >&2
 fi

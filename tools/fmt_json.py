@@ -175,7 +175,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.check and unformatted:
         fix_cmd = " ".join(shlex.quote(name) for name in unformatted)
-        print(f"Run `python3 .github/fmt_json.py -i {fix_cmd}` to format.", file=sys.stderr)
+        print(f"Run `python3 tools/fmt_json.py -i {fix_cmd}` to format.", file=sys.stderr)
 
     if invalid:
         return 2

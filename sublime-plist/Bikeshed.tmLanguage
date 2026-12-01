@@ -37,7 +37,6 @@
 	</array>
 	<key>repository</key>
 	<dict>
-		<!-- ==================== COMMENTS & ESCAPES ==================== -->
 		<key>html-comment</key>
 		<dict>
 			<key>begin</key>
@@ -96,13 +95,10 @@
 				</dict>
 			</array>
 		</dict>
-
-		<!-- ==================== FENCED CODE BLOCKS ==================== -->
 		<key>fenced-code-blocks</key>
 		<dict>
 			<key>patterns</key>
 			<array>
-				<!-- Bikeshed datablock fenced code blocks -->
 				<dict>
 					<key>begin</key>
 					<string>^[ \t]*(`{3,}|~{3,})[ \t]*(?i:(prod))\b([^`\n]*)$</string>
@@ -349,7 +345,6 @@
 						</dict>
 					</array>
 				</dict>
-				<!-- Embedded-language fenced code blocks (backtick fences with while-guard) -->
 				<dict>
 					<key>begin</key>
 					<string>^[ \t]*(`{3,})[ \t]*(?i:(css))\b([^`\n]*)$</string>
@@ -651,7 +646,6 @@
 						</dict>
 					</array>
 				</dict>
-				<!-- Generic backtick fenced code block -->
 				<dict>
 					<key>begin</key>
 					<string>^[ \t]*(`{3,})[ \t]*([^\s`]*)([^`\n]*)$</string>
@@ -686,7 +680,6 @@
 					<key>name</key>
 					<string>markup.fenced_code.block.bikeshed</string>
 				</dict>
-				<!-- Generic tilde fenced code block -->
 				<dict>
 					<key>begin</key>
 					<string>^[ \t]*(~{3,})[ \t]*([^\s`]*)([^`\n]*)$</string>
@@ -723,13 +716,10 @@
 				</dict>
 			</array>
 		</dict>
-
-		<!-- ==================== BIKESHED DATABLOCKS ==================== -->
 		<key>datablocks</key>
 		<dict>
 			<key>patterns</key>
 			<array>
-				<!-- Metadata block: <pre class=metadata> / <xmp class=metadata> -->
 				<dict>
 					<key>begin</key>
 					<string>(?i)^[ \t]*(&lt;)(pre|xmp)(?=[ \t]+(?:[^&gt;"'\n]|"[^"\n]*"|'[^'\n]*')*\bclass\s*=\s*(?:"[^"\n]*\bmetadata\b[^"\n]*"|'[^'\n]*\bmetadata\b[^'\n]*'|metadata(?=[ \t/&gt;]|$)))</string>
@@ -799,7 +789,6 @@
 						</dict>
 					</array>
 				</dict>
-				<!-- Property / descriptor definition block -->
 				<dict>
 					<key>begin</key>
 					<string>(?i)(&lt;)(pre|xmp)(?=[ \t]+(?:[^&gt;"'\n]|"[^"\n]*"|'[^'\n]*')*\bclass\s*=\s*(?:"[^"\n]*\b(?:propdef|descdef)\b[^"\n]*"|'[^'\n]*\b(?:propdef|descdef)\b[^'\n]*'|(?:propdef|descdef)(?=[ \t/&gt;]|$)))</string>
@@ -869,7 +858,6 @@
 						</dict>
 					</array>
 				</dict>
-				<!-- Element definition block -->
 				<dict>
 					<key>begin</key>
 					<string>(?i)(&lt;)(pre|xmp)(?=[ \t]+(?:[^&gt;"'\n]|"[^"\n]*"|'[^'\n]*')*\bclass\s*=\s*(?:"[^"\n]*\belementdef\b[^"\n]*"|'[^'\n]*\belementdef\b[^'\n]*'|elementdef(?=[ \t/&gt;]|$)))</string>
@@ -939,7 +927,6 @@
 						</dict>
 					</array>
 				</dict>
-				<!-- Argument / simple definition block -->
 				<dict>
 					<key>begin</key>
 					<string>(?i)(&lt;)(pre|xmp)(?=[ \t]+(?:[^&gt;"'\n]|"[^"\n]*"|'[^'\n]*')*\bclass\s*=\s*(?:"[^"\n]*\b(?:argumentdef|simpledef)\b[^"\n]*"|'[^'\n]*\b(?:argumentdef|simpledef)\b[^'\n]*'|(?:argumentdef|simpledef)(?=[ \t/&gt;]|$)))</string>
@@ -1009,7 +996,6 @@
 						</dict>
 					</array>
 				</dict>
-				<!-- InfoTree datablocks -->
 				<dict>
 					<key>begin</key>
 					<string>(?i)(&lt;)(pre|xmp)(?=[ \t]+(?:[^&gt;"'\n]|"[^"\n]*"|'[^'\n]*')*\bclass\s*=\s*(?:"[^"\n]*\b(?:anchors|link-defaults|ignored-specs|info|include-code|include-raw|include)\b[^"\n]*"|'[^'\n]*\b(?:anchors|link-defaults|ignored-specs|info|include-code|include-raw|include)\b[^'\n]*'|(?:anchors|link-defaults|ignored-specs|info|include-code|include-raw|include)(?=[ \t/&gt;]|$)))</string>
@@ -1079,7 +1065,6 @@
 						</dict>
 					</array>
 				</dict>
-				<!-- Railroad diagram datablock -->
 				<dict>
 					<key>begin</key>
 					<string>(?i)(&lt;)(pre|xmp)(?=[ \t]+(?:[^&gt;"'\n]|"[^"\n]*"|'[^'\n]*')*\bclass\s*=\s*(?:"[^"\n]*\brailroad\b[^"\n]*"|'[^'\n]*\brailroad\b[^'\n]*'|railroad(?=[ \t/&gt;]|$)))</string>
@@ -1149,7 +1134,6 @@
 						</dict>
 					</array>
 				</dict>
-				<!-- CSS production grammar block -->
 				<dict>
 					<key>begin</key>
 					<string>(?i)(&lt;)(pre|xmp)(?=[ \t]+(?:[^&gt;"'\n]|"[^"\n]*"|'[^'\n]*')*\bclass\s*=\s*(?:"[^"\n]*\bprod\b[^"\n]*"|'[^'\n]*\bprod\b[^'\n]*'|prod(?=[ \t/&gt;]|$)))</string>
@@ -1219,7 +1203,6 @@
 						</dict>
 					</array>
 				</dict>
-				<!-- WebIDL block (<pre class=idl>, <xmp class=idl>, highlight=idl/webidl) -->
 				<dict>
 					<key>begin</key>
 					<string>(?i)(&lt;)(pre)(?=[ \t]+(?:[^&gt;"'\n]|"[^"\n]*"|'[^'\n]*')*(?:\bclass\s*=\s*(?:"[^"\n]*\b(?:idl|webidl|lang-idl|lang-webidl)\b[^"\n]*"|'[^'\n]*\b(?:idl|webidl|lang-idl|lang-webidl)\b[^'\n]*'|(?:idl|webidl|lang-idl|lang-webidl)(?=[ \t/&gt;]|$))|\bhighlight\s*=\s*["']?(?:idl|webidl)\b))</string>
@@ -1358,7 +1341,6 @@
 						</dict>
 					</array>
 				</dict>
-				<!-- JSON datablocks (<pre/xmp class=biblio|highlight-grammar|lang-json>, highlight=json) -->
 				<dict>
 					<key>begin</key>
 					<string>(?i)(&lt;)(pre)(?=[ \t]+(?:[^&gt;"'\n]|"[^"\n]*"|'[^'\n]*')*(?:\bclass\s*=\s*(?:"[^"\n]*\b(?:biblio|highlight-grammar|lang-json)\b[^"\n]*"|'[^'\n]*\b(?:biblio|highlight-grammar|lang-json)\b[^'\n]*'|(?:biblio|highlight-grammar|lang-json)(?=[ \t/&gt;]|$))|\bhighlight\s*=\s*["']?json\b))</string>
@@ -1499,13 +1481,10 @@
 				</dict>
 			</array>
 		</dict>
-
-		<!-- ==================== EMBEDDED & OPAQUE HTML BLOCKS ==================== -->
 		<key>embedded-html-blocks</key>
 		<dict>
 			<key>patterns</key>
 			<array>
-				<!-- <style> -->
 				<dict>
 					<key>begin</key>
 					<string>(?i)(&lt;)(style)(?=[ \t\n\r&gt;\[])</string>
@@ -1575,7 +1554,6 @@
 						</dict>
 					</array>
 				</dict>
-				<!-- <script> -->
 				<dict>
 					<key>begin</key>
 					<string>(?i)(&lt;)(script)(?=[ \t\n\r&gt;\[])</string>
@@ -1645,7 +1623,6 @@
 						</dict>
 					</array>
 				</dict>
-				<!-- <pre> / <xmp> with CSS highlighting -->
 				<dict>
 					<key>begin</key>
 					<string>(?i)(&lt;)(pre)(?=[ \t]+(?:[^&gt;"'\n]|"[^"\n]*"|'[^'\n]*')*(?:\bclass\s*=\s*(?:"[^"\n]*\blang-css\b[^"\n]*"|'[^'\n]*\blang-css\b[^'\n]*'|lang-css(?=[ \t/&gt;]|$))|\bhighlight\s*=\s*["']?css\b))</string>
@@ -1784,7 +1761,6 @@
 						</dict>
 					</array>
 				</dict>
-				<!-- <pre> / <xmp> with JS highlighting -->
 				<dict>
 					<key>begin</key>
 					<string>(?i)(&lt;)(pre)(?=[ \t]+(?:[^&gt;"'\n]|"[^"\n]*"|'[^'\n]*')*(?:\bclass\s*=\s*(?:"[^"\n]*\b(?:lang-js|lang-javascript|javascript)\b[^"\n]*"|'[^'\n]*\b(?:lang-js|lang-javascript|javascript)\b[^'\n]*'|(?:lang-js|lang-javascript|javascript)(?=[ \t/&gt;]|$))|\bhighlight\s*=\s*["']?(?:js|javascript)\b))</string>
@@ -1923,7 +1899,6 @@
 						</dict>
 					</array>
 				</dict>
-				<!-- <pre> / <xmp> with HTML highlighting -->
 				<dict>
 					<key>begin</key>
 					<string>(?i)(&lt;)(pre)(?=[ \t]+(?:[^&gt;"'\n]|"[^"\n]*"|'[^'\n]*')*(?:\bclass\s*=\s*(?:"[^"\n]*\b(?:lang-html|lang-markup)\b[^"\n]*"|'[^'\n]*\b(?:lang-html|lang-markup)\b[^'\n]*'|(?:lang-html|lang-markup)(?=[ \t/&gt;]|$))|\bhighlight\s*=\s*["']?(?:html|markup)\b))</string>
@@ -2062,7 +2037,6 @@
 						</dict>
 					</array>
 				</dict>
-				<!-- <pre> / <xmp> with Shell highlighting -->
 				<dict>
 					<key>begin</key>
 					<string>(?i)(&lt;)(pre)(?=[ \t]+(?:[^&gt;"'\n]|"[^"\n]*"|'[^'\n]*')*(?:\bclass\s*=\s*(?:"[^"\n]*\b(?:lang-sh|lang-bash|lang-shell)\b[^"\n]*"|'[^'\n]*\b(?:lang-sh|lang-bash|lang-shell)\b[^'\n]*'|(?:lang-sh|lang-bash|lang-shell)(?=[ \t/&gt;]|$))|\bhighlight\s*=\s*["']?(?:bash|sh|shell)\b))</string>
@@ -2132,7 +2106,6 @@
 						</dict>
 					</array>
 				</dict>
-				<!-- Generic opaque <xmp> block -->
 				<dict>
 					<key>begin</key>
 					<string>(?i)(&lt;)(xmp)(?=[ \t\n\r&gt;\[])</string>
@@ -2197,7 +2170,6 @@
 						</dict>
 					</array>
 				</dict>
-				<!-- Generic opaque <pre> block (allows explicit <l> autolinks inside) -->
 				<dict>
 					<key>begin</key>
 					<string>(?i)(&lt;)(pre)(?=[ \t\n\r&gt;\[])</string>
@@ -2271,8 +2243,6 @@
 				</dict>
 			</array>
 		</dict>
-
-		<!-- ==================== DATABLOCK BODIES ==================== -->
 		<key>metadata-body</key>
 		<dict>
 			<key>patterns</key>
@@ -2775,13 +2745,10 @@
 				</dict>
 			</array>
 		</dict>
-
-		<!-- ==================== MARKDOWN BLOCKS ==================== -->
 		<key>markdown-blocks</key>
 		<dict>
 			<key>patterns</key>
 			<array>
-				<!-- ATX Headings (# through ######) -->
 				<dict>
 					<key>begin</key>
 					<string>^[ \t]*(#{1,6})[ \t]+(?=\S)</string>
@@ -2840,7 +2807,6 @@
 						</dict>
 					</array>
 				</dict>
-				<!-- Setext heading underlines (equals or hyphens) -->
 				<dict>
 					<key>comment</key>
 					<string>Setext H2 heading underline.</string>
@@ -2849,7 +2815,6 @@
 					<key>name</key>
 					<string>markup.heading.setext.bikeshed</string>
 				</dict>
-				<!-- Horizontal rules & Setext H3 underlines -->
 				<dict>
 					<key>comment</key>
 					<string>Horizontal rule or Setext H3 underline.</string>
@@ -2858,7 +2823,6 @@
 					<key>name</key>
 					<string>meta.separator.bikeshed</string>
 				</dict>
-				<!-- Admonition paragraph openers: Note:, Note,, Issue:, Issue(...):, Assert:, Advisement: -->
 				<dict>
 					<key>captures</key>
 					<dict>
@@ -2907,7 +2871,6 @@
 					<key>match</key>
 					<string>^[ \t]*(?i:(Note[:,]|Issue:|Assert:|Advisement:))(?=[ \t]|$)</string>
 				</dict>
-				<!-- Blockquote markers -->
 				<dict>
 					<key>captures</key>
 					<dict>
@@ -2922,7 +2885,6 @@
 					<key>match</key>
 					<string>^[ \t]*(&gt;+)(?=[ \t]|$)</string>
 				</dict>
-				<!-- Markdown list markers (bulleted, numbered, definition list) -->
 				<dict>
 					<key>captures</key>
 					<dict>
@@ -2953,8 +2915,6 @@
 				</dict>
 			</array>
 		</dict>
-
-		<!-- ==================== INLINE CONTENT ==================== -->
 		<key>inline-content</key>
 		<dict>
 			<key>patterns</key>
@@ -3179,8 +3139,6 @@
 				</dict>
 			</array>
 		</dict>
-
-		<!-- ==================== INLINE CODE SPANS ==================== -->
 		<key>inline-code</key>
 		<dict>
 			<key>patterns</key>
@@ -3250,8 +3208,6 @@
 				</dict>
 			</array>
 		</dict>
-
-		<!-- ==================== AUTOLINK SHORTHANDS ==================== -->
 		<key>autolinks</key>
 		<dict>
 			<key>patterns</key>
@@ -3921,8 +3877,6 @@
 			<key>name</key>
 			<string>constant.language.bikeshed</string>
 		</dict>
-
-		<!-- ==================== INLINE MARKDOWN ==================== -->
 		<key>markdown-link</key>
 		<dict>
 			<key>begin</key>
@@ -4067,8 +4021,6 @@
 			<key>match</key>
 			<string>(\{#)([^ }\n]+)(\})[ \t]*$</string>
 		</dict>
-
-		<!-- ==================== HTML ELEMENTS & TAGS ==================== -->
 		<key>html-l</key>
 		<dict>
 			<key>begin</key>

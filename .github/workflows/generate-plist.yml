@@ -1,0 +1,43 @@
+# This github action converts grammars/*.json to XML PLIST files in sublime-plist/ and commits any changes to main.
+
+name: Generate Sublime PLIST Grammars
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "grammars/*.json"
+      - "tools/json_to_plist.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generate-plist-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  generate-plist:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Generate PLIST grammars
+        run: python3 tools/json_to_plist.py
+
+      - name: Commit and push changes
+        shell: bash
+        run: |
+          if [[ -z "$(git status --porcelain -- sublime-plist)" ]]; then
+            echo "No plist changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- sublime-plist
+          git commit -m "Regenerate sublime-plist grammars"
+          git push

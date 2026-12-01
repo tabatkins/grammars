@@ -1,4 +1,4 @@
-# This github action checks that all grammars/*.json files are valid JSON and formatted with .github/fmt_json.py.
+# This github action checks that all grammars/*.json files are valid JSON and formatted with tools/fmt_json.py.
 
 name: JSON Format Check
 
