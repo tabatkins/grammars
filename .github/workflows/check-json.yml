@@ -1,0 +1,31 @@
+# This github action checks that all grammars/*.json files are valid JSON and formatted with .github/fmt_json.py.
+
+name: JSON Format Check
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  json-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Validate and check JSON formatting
+        shell: bash
+        run: |
+          shopt -s nullglob
+          files=(grammars/*.json)
+          if (( ${#files[@]} == 0 )); then
+            echo "No JSON files found in grammars/"
+            exit 0
+          fi
+          python3 .github/fmt_json.py --check "${files[@]}"

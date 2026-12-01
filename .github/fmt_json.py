@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shlex
 import sys
 from pathlib import Path
 from typing import Any
@@ -108,6 +109,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("files", nargs="*", help="JSON files to format (reads stdin if omitted)")
     parser.add_argument("-i", "--in-place", action="store_true", help="Rewrite files in place")
     parser.add_argument("--check", action="store_true", help="Exit with status 1 if any input would change")
+    parser.add_argument(
+        "--stdin-filename",
+        default=None,
+        help="Filename to display in error messages when reading from stdin",
+    )
     parser.add_argument("--indent", type=int, default=2, help="Spaces per indentation level (default: 2)")
     parser.add_argument("-w", "--width", type=int, default=100, help="Max line width for inline containers (default: 100)")
     parser.add_argument("--max-inline-keys", type=int, default=2, help="Max keys for an inline object (default: 2)")
@@ -124,26 +130,58 @@ def main(argv: list[str] | None = None) -> int:
         )
 
     if not args.files:
-        raw = sys.stdin.read()
-        formatted = fmt(raw)
+        label = args.stdin_filename or "<stdin>"
+        try:
+            raw = sys.stdin.buffer.read().decode("utf-8")
+            formatted = fmt(raw)
+        except UnicodeDecodeError as err:
+            print(f"{label}: invalid UTF-8: {err}", file=sys.stderr)
+            return 2
+        except json.JSONDecodeError as err:
+            print(f"{label}: invalid JSON: {err}", file=sys.stderr)
+            return 2
         if args.check:
-            return 0 if raw == formatted else 1
+            if raw != formatted:
+                print(f"{label}: needs formatting", file=sys.stderr)
+                return 1
+            return 0
         sys.stdout.write(formatted)
         return 0
 
-    changed = False
+    unformatted: list[str] = []
+    invalid = False
     for name in args.files:
         path = Path(name)
-        raw = path.read_text(encoding="utf-8")
-        formatted = fmt(raw)
+        try:
+            raw = path.read_text(encoding="utf-8")
+            formatted = fmt(raw)
+        except UnicodeDecodeError as err:
+            print(f"{name}: invalid UTF-8: {err}", file=sys.stderr)
+            invalid = True
+            continue
+        except json.JSONDecodeError as err:
+            print(f"{name}: invalid JSON: {err}", file=sys.stderr)
+            invalid = True
+            continue
+
         if raw != formatted:
-            changed = True
-            if args.in_place and not args.check:
+            unformatted.append(name)
+            if args.check:
+                print(f"{name}: needs formatting", file=sys.stderr)
+            elif args.in_place:
                 path.write_text(formatted, encoding="utf-8")
         if not args.in_place and not args.check:
             sys.stdout.write(formatted)
 
-    return 1 if (args.check and changed) else 0
+    if args.check and unformatted:
+        fix_cmd = " ".join(shlex.quote(name) for name in unformatted)
+        print(f"Run `python3 .github/fmt_json.py -i {fix_cmd}` to format.", file=sys.stderr)
+
+    if invalid:
+        return 2
+    if args.check and unformatted:
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
